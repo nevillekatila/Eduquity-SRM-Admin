@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Client Role Container</title>
+    <!-- <meta name="viewport" content="width=device-width,initial-scale=1"> -->
+    <style>
+        iframe {
+            overflow: auto;
+            height: auto;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div style="position: absolute; top:0px; left: 0px; zoom: 0.44">
+        <video id="videoFaceDetect" width="320" height="240" autoplay muted playsinline
+            style="position: absolute; left:0; top:0; width: 320px; height:240px;"></video>
+        <canvas id="canvasObjectDetection" width="320" height="240" style="position: absolute; left:0; top:0"></canvas>
+        <canvas id="canvas" width="320" height="240" style="position: absolute; left:0; top:0; display:none"></canvas>
+        <canvas id="canvas2" width="320" height="240" style="position: absolute; left:0; top:0"></canvas>
+        <canvas id="canvasTFFaceDetect" width="320" height="240" style="position: absolute; left:0; top:0"></canvas>
+        <video id="videoProctor" width="320" height="240" autoplay playsinline
+            style="position: absolute; left: 400px"></video>
+    </div>
+
+    <iframe id="iframe_id" src="client-admin-live-proctor.html" allow="microphone;camera;geolocation" frameborder="0"
+        style="overflow:hidden;height:100%;width:100%;" height="100%" width="100%"></iframe>
+
+
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script>
+
+        //The following script is not to be used in production. This simply generates a new value for dformat which is used as part of the SampleUniqueEnrollmentNo variable value to make it unique for testing
+        var d = new Date,
+            dformat = [d.getMonth() + 1,
+            d.getDate(),
+            d.getFullYear()].join('/') + ' ' +
+                [d.getHours(),
+                d.getMinutes(),
+                d.getSeconds()].join(':');
+        $(document).ready(function () {
+            //$('iframe').css('height', (screen.height - 100));
+            var iframeResize = document.getElementById('iframe_id');
+            iframeResize.style.height = (window.innerHeight) + "px"
+
+            window.onresize = function (event) {
+                console.log('initiating onresize');
+
+                iframeResize.style.height = (window.innerHeight) + "px";
+            };
+        });
+    </script>
+    <script>
+        navigator.mediaDevices
+            .getUserMedia({
+                audio: true,
+                video: { facingMode: "user", }
+            })
+            .then(stream => {
+                //Check for audio:
+                console.log('Camera and Mic access is provided');
+                // var video = document.getElementById('videoFaceDetect')
+                // video.srcObject = stream;
+
+                navigator.mediaDevices
+                    .getUserMedia({
+                        audio: true,
+                        video: false
+                    })
+                    .then(streamAudio => {
+                        //Do nothing... all good...
+
+                    })
+                    .catch((e) => {
+                        console.log('Error in Checking if audio mic is connected: ' + e)
+
+                    });
+            })
+            .catch((e) => {
+                console.log('Error in Checking if webcam is connected: ' + e)
+
+            });
+
+    </script>
+
+    <!-- <script type="text/javascript" src="https://eduswitch-proctoring-script.web.app/Eduquity/shinkan-v5.js"></script>
+
+    <script>
+
+        //Dummy variable data. Please replace these variables with your own:
+        const SampleExamTitle = "Shinkan Sample Script Test - Sample Page";
+        const SampleName = "Neville Katila - Sample Page";
+        const SampleUniqueEnrollmentNo = SampleName + ' - ' + dformat; // Must be unique for every student and exam
+        const SampleStudentId = "NK16072024SamplePage";
+        const InputVideo = document.getElementById("videoFaceDetect");
+        const SampleProctorLoginId = "proctor1";
+        const SampleEmailId = "nevillekatila@gmail.com";
+        const SampleTeamUniqueId = "CLIENT1UID"
+
+        //Start a proctoring Session. This should be called when th test starts:
+        InitiateProctoring(InputVideo, SampleExamTitle, SampleUniqueEnrollmentNo, SampleName, SampleStudentId, SampleProctorLoginId, SampleEmailId, SampleTeamUniqueId, function (ErrorMessage, StudentWarningMessage) {
+            if (ErrorMessage != null) {
+                //if there was an error in initiating proctoring:
+                console.error('Error in InitiateProctoring' + ErrorMessage);
+                alert('Error in InitiateProctoring' + ErrorMessage);
+            }
+            else if (StudentWarningMessage != null) {
+                //AI warning message for not looking at the screen, cell phone / book / more than 1 person detected:
+                console.info(StudentWarningMessage);
+            }
+        });
+        console.log('ROLE: ' + sessionStorage.getItem("Role"))
+    </script> -->
+
+</body>
+
+</html>

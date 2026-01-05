@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <title>Remote Proctor</title>
+
+    <!-- Plugins css-->
+    <link href="assets/plugins/bootstrap-tagsinput/dist/bootstrap-tagsinput.css" rel="stylesheet" />
+    <link href="assets/plugins/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+    <link href="assets/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/plugins/bootstrap-touchspin/dist/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+    <link href="assets/plugins/mjolnic-bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css" rel="stylesheet">
+    <link href="assets/plugins/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css" rel="stylesheet">
+    <link href="assets/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet">
+    <!-- Sweet Alert css -->
+    <link href="assets/plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- DataTables -->
+    <link href="assets/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <!-- Responsive datatable examples -->
+    <link href="assets/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Multi Item Selection examples -->
+    <link href="assets/plugins/datatables/select.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="assets/plugins/switchery/switchery.min.css" rel="stylesheet" />
+
+    <link href="assets/plugins/switchery/switchery.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+
+        .btnViewPeriodicImages:hover {
+            cursor: pointer;
+        }
+
+        .badge-danger,
+        .badge-warning,
+        .badge-yellow {
+            border-radius: 100px;
+            padding: 5px;
+        }
+
+        .badge-danger {
+            background-color: red;
+        }
+
+        .badge-warning {
+            background-color: orange;
+        }
+
+        .badge-yellow {
+            background-color: yellow;
+        }
+
+        #studentImageModal .modal-dialog {
+            max-width: none;
+        }
+
+        #studentImageModal .modal-dialog {
+            width: 98%;
+            height: 92%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #studentImageModal .modal-content {
+            height: auto;
+            min-height: 99%;
+            border-radius: 0;
+        }
+
+        #datatable-buttons td {
+            white-space: nowrap;
+        }
+
+        #datatable-buttons th {
+            font-size: 12px;
+        }
+
+        /* .card-box.table-responsive{
+            max-height: 600px;
+            overflow-y: scroll;
+        } */
+        .topbar-left {
+            background-color: #f5f5f5 !important;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="assets/widgets/input-switch/inputswitch.css">
+    <link rel="stylesheet" type="text/css" href="assets/widgets/input-switch/inputswitch-alt.css">
+
+    <script>
+        var AccessKey = sessionStorage.getItem("AccessKey");
+        if (!AccessKey) {
+            location.href = '/';
+        }
+
+    </script>
+    <script src="assets/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="fixed-left">
+
+    <!-- Begin page -->
+    <div id="wrapper">
+
+        <!-- Top Bar Start -->
+        <div class="topbar">
+            <!-- LOGO -->
+            <div class="topbar-left">
+                <div class="text-center">
+                    <a href="index.html" class="logo">
+                        <span><img src="includes/images/logo.png" alt="Logo" style="max-height:60px" /><span>
+                    </a>
+                </div>
+            </div>
+            <!-- Button mobile view to collapse sidebar menu -->
+            <nav class="navbar-custom">
+                <ul class="list-inline float-right mb-0">
+                    <li class="list-inline-item notification-list hide-phone">
+                        <a class="nav-link waves-light waves-effect" href="#" id="btn-fullscreen">
+                            <i class="mdi mdi-crop-free noti-icon"></i>
+                        </a>
+                    </li>
+                    <!-- <li class="list-inline-item notification-list">
+                        <a class="nav-link right-bar-toggle waves-light waves-effect" href="#">
+                            <i class="mdi mdi-dots-horizontal noti-icon"></i>
+                        </a>
+                    </li> -->
+                    <li class="list-inline-item dropdown notification-list">
+                        <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                            <img src="assets/images/custom/User-Icon.png" alt="user" class="rounded-circle">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right profile-dropdown " aria-labelledby="Preview">
+                            <!-- item-->
+                            <div class="dropdown-item noti-title">
+                                <h5 class="text-overflow">
+                                    <small>Welcome
+                                        <span id="spnLoginName"></span>
+                                    </small>
+                                </h5>
+                            </div>
+                            <!-- item-->
+                            <!-- <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                <i class="mdi mdi-account"></i>
+                                <span>Profile</span>
+                            </a> -->
+                            <!-- item-->
+                            <!-- <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                <i class="mdi mdi-settings"></i>
+                                <span>Settings</span>
+                            </a> -->
+                            <!-- item-->
+                            <!-- <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                <i class="mdi mdi-lock-open"></i>
+                                <span>Lock Screen</span>
+                            </a> -->
+                            <!-- item-->
+                            <!-- <a href="/session-clear.html" class="dropdown-item notify-item">
+                                <i class="mdi mdi-logout"></i>
+                                <span>Logout</span>
+                            </a> -->
+                            <button id="btnLogout" class="dropdown-item notify-item">Logout</button>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul class="list-inline menu-left mb-0">
+                    <li class="float-left">
+                        <button class="button-menu-mobile open-left waves-light waves-effect">
+                            <i class="mdi mdi-menu"></i>
+                        </button>
+                    </li>
+                    <!-- <li class="hide-phone app-search">
+                        <form role="search" class="">
+                            <input type="text" placeholder="Search..." class="form-control">
+                            <a href="">
+                                <i class="fa fa-search"></i>
+                            </a>
+                        </form>
+                    </li> -->
+                </ul>
+
+            </nav>
+
+        </div>
+        <!-- Top Bar End -->
+
+
+        <!-- ========== Left Sidebar Start ========== -->
+
+        <div class="left side-menu">
+            <div class="sidebar-inner slimscrollleft">
+                <!--- Divider -->
+                <div id="sidebar-menu">
+                    <ul>
+                        <li class="menu-title">Super Proctor</li>
+                        <li>
+                            <a href="superproctor-live-proctor.html" class="waves-effect waves-primary">
+                                <i class="ti-eye"></i>
+                                <span> Remote Proctor </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="superproctor-live-feed.html" class="waves-effect waves-primary">
+                                <i class="ti-rss-alt"></i>
+                                <span> Live Feed Proctor</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-title">Monitor Proctors</li>
+                        <li>
+                            <a href="superproctor-live-proctor-monitor-proctor.html" class="waves-effect waves-primary">
+                                <i class="ti-eye"></i>
+                                <span> Remote Proctor </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="superproctor-live-feed-monitor-proctor.html" class="waves-effect waves-primary">
+                                <i class="ti-rss-alt"></i>
+                                <span> Live Feed Proctor</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="superproctor-student-recordings-monitor-proctor.html"
+                                class="waves-effect waves-primary">
+                                <i class="ti-video-camera"></i>
+                                <span> Proctor Recordings </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="superproctor-create-voicenote.html" class="waves-effect waves-primary">
+                                <i class="ti-headphone"></i>
+                                <span> Voice Message </span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="content-page">
+            <!-- Start content -->
+            <div class="content">
+                <div class="container-fluid">
+
+                    <!-- Page-Title -->
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="page-title-box">
+                                <h4 class="page-title">Remote Proctor</h4>
+                                <ol class="breadcrumb float-right">
+                                    <!-- <li class="breadcrumb-item"><a href="#">Minton</a></li>
+                                        <li class="breadcrumb-item"><a href="#">Forms</a></li> -->
+                                    <!-- <li class="breadcrumb-item active">Exam Recordings</li> -->
+                                </ol>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card-box table-responsive">
+                                <table id="datatable-buttons"
+                                    class="table table-striped table-bordered table-sm hover responsive" cellspacing="0"
+                                    width="100%">
+                                    <thead class="">
+                                        <tr>
+                                            <th>Live Image</th>
+                                            <th></th>
+                                            <th>Name</th>
+                                            <!-- <th>Not looking at screen</th>
+                                            <th>More than 1 face detected</th>
+                                            <th>Different Person</th>
+                                            <th>More than 1 person</th>
+                                            <th>Book / Cell</th> -->
+                                            <th>Live Location</th>
+                                            <th>Live 1 Way Proctor</th>
+                                            <th>Live 2 Way Proctor</th>
+                                            <th>Exam Title</th>
+                                            <th>Proctor Login</th>
+                                            <!-- <th>Batch</th>
+                                            <th>Course</th>
+                                            <th>Term</th>
+                                            <th>Subject</th>
+                                            <th>Exam Name</th>
+                                            <th>Enrolment No</th> -->
+
+                                            <!-- <th>Student Id</th>
+                                            <th>Attempt No</th> -->
+                                            <th>Alt Device Status</th>
+                                            <th>Alt Device Disconnected Seconds</th>
+                                            <th>Chat</th>
+                                            <th>uuid</th>
+                                            <th>Candidate Image URL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- end container -->
+            </div>
+            <!-- end content -->
+
+            <footer class="footer">
+
+            </footer>
+
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Right content here -->
+        <!-- ============================================================== -->
+
+
+        <!-- Right Sidebar -->
+        <div class="side-bar right-bar">
+            <div class="">
+                <ul class="nav nav-tabs tabs-bordered nav-justified">
+                    <li class="nav-item">
+                        <a href="#home-2" class="nav-link active" data-toggle="tab" aria-expanded="false">
+                            Activity
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#messages-2" class="nav-link" data-toggle="tab" aria-expanded="true">
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="home-2">
+                        <div class="timeline-2">
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">5 minutes ago</small>
+                                    <p>
+                                        <strong>
+                                            <a href="#" class="text-info">John Doe</a>
+                                        </strong> Uploaded a photo
+                                        <strong>"DSC000586.jpg"</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">30 minutes ago</small>
+                                    <p>
+                                        <a href="" class="text-info">Lorem</a> commented your post.
+                                    </p>
+                                    <p>
+                                        <em>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam laoreet
+                                            tellus
+                                            ut tincidunt euismod. "</em>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">59 minutes ago</small>
+                                    <p>
+                                        <a href="" class="text-info">Jessi</a> attended a meeting with
+                                        <a href="#" class="text-success">John Doe</a>.
+                                    </p>
+                                    <p>
+                                        <em>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam laoreet
+                                            tellus
+                                            ut tincidunt euismod. "</em>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">1 hour ago</small>
+                                    <p>
+                                        <strong>
+                                            <a href="#" class="text-info">John Doe</a>
+                                        </strong>Uploaded 2 new photos
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">3 hours ago</small>
+                                    <p>
+                                        <a href="" class="text-info">Lorem</a> commented your post.
+                                    </p>
+                                    <p>
+                                        <em>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam laoreet
+                                            tellus
+                                            ut tincidunt euismod. "</em>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="item-info">
+                                    <small class="text-muted">5 hours ago</small>
+                                    <p>
+                                        <a href="" class="text-info">Jessi</a> attended a meeting with
+                                        <a href="#" class="text-success">John Doe</a>.
+                                    </p>
+                                    <p>
+                                        <em>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam laoreet
+                                            tellus
+                                            ut tincidunt euismod. "</em>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="tab-pane" id="messages-2">
+
+                        <div class="row m-t-20">
+                            <div class="col-8">
+                                <h5 class="m-0 font-15">Notifications</h5>
+                                <p class="text-muted m-b-0">
+                                    <small>Do you need them?</small>
+                                </p>
+                            </div>
+                            <div class="col-4 text-right">
+                                <input type="checkbox" checked data-plugin="switchery" data-color="#3bafda"
+                                    data-size="small" />
+                            </div>
+                        </div>
+
+                        <div class="row m-t-20">
+                            <div class="col-8">
+                                <h5 class="m-0 font-15">API Access</h5>
+                                <p class="m-b-0 text-muted">
+                                    <small>Enable/Disable access</small>
+                                </p>
+                            </div>
+                            <div class="col-4 text-right">
+                                <input type="checkbox" checked data-plugin="switchery" data-color="#3bafda"
+                                    data-size="small" />
+                            </div>
+                        </div>
+
+                        <div class="row m-t-20">
+                            <div class="col-8">
+                                <h5 class="m-0 font-15">Auto Updates</h5>
+                                <p class="m-b-0 text-muted">
+                                    <small>Keep up to date</small>
+                                </p>
+                            </div>
+                            <div class="col-4 text-right">
+                                <input type="checkbox" checked data-plugin="switchery" data-color="#3bafda"
+                                    data-size="small" />
+                            </div>
+                        </div>
+
+                        <div class="row m-t-20">
+                            <div class="col-8">
+                                <h5 class="m-0 font-15">Online Status</h5>
+                                <p class="m-b-0 text-muted">
+                                    <small>Show your status to all</small>
+                                </p>
+                            </div>
+                            <div class="col-4 text-right">
+                                <input type="checkbox" checked data-plugin="switchery" data-color="#3bafda"
+                                    data-size="small" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Right-bar -->
+
+    </div>
+    <!-- END wrapper -->
+    <div class="modal" id="mapsModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="googleMap" style="width:100%;height:400px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="webrtcModal" role="dialog">
+        <input type="hidden" id="hdnId" />
+        <input type="hidden" id="hdnUuid" />
+        <input type="hidden" id="hdnCandidateImageURL" />
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header" style="padding-bottom: 0; border:0">
+                <!-- <button type="button" class="close" data-dismiss="modal">&times;</button> -->
+            </div>
+            <div class="modal-content" style="width:fit-content">
+                <div class="modal-body" style="text-align: center">
+                    <div class="form-group" style="display: none">
+                        Webcam &nbsp;
+                        <input id="chkWebcamLiveProctor" type="checkbox" data-on-color="info" data-size="medium"
+                            name="checkbox-example-2" class="input-switch" checked data-on-text="On"
+                            data-off-text="Off">
+                        &nbsp; Desktop
+                    </div>
+                    <!-- <video id="theirVideo" autoplay style="width:100%"></video> -->
+                    <video id="theirVideo" autoplay></video>
+                    <br />
+                    <br />
+                    <img id="imgCandidateImageURL" src="" style="max-width: 90%; max-height: 150px;" />
+                    <br />
+                    <br />
+                    Name: <span id="spnName" style="font-weight: bold;"></span>
+                    <br />
+                    Enrollment No: <span id="spnEnrollmentNo" style="font-weight: bold;"></span>
+                    <br />
+                    <br />
+                    <div style="text-align: left;">
+                        <div>
+                            <input type="checkbox" id="chkManualNotLookingAtScreen" /><label
+                                for="chkManualNotLookingAtScreen">Not looking at screen</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="chkManualNotMorethan1PersonDetected" /><label
+                                for="chkManualNotMorethan1PersonDetected">More than 1 person detected</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="chkManualDifferentPersonDetected" /><label
+                                for="chkManualDifferentPersonDetected">Different Person Detected</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="chkBookCellphoneDetected" /><label
+                                for="chkManualNotLookingAtScreen">Book / Cell Phone Detected</label>
+                        </div>
+                        <div>
+                            Comment: <input type="text" id="txtProctorComment"><button id="btnSubmitComment">Submit
+                                Comment</button>
+                        </div>
+                    </div>
+                    <div style="padding: 10px;">
+                        <button id="btnPauseExam" class="btn btn-danger btn-lg btn-block">Pause Exam</button>
+                        <button id="btnResumeExam" class="btn btn-primary btn-lg btn-block"
+                            style="margin-top: 3px;">Resume Exam</button>
+                        <button id="btnForceShutSoftware" class="btn btn-danger btn-lg btn-block"
+                            style="margin-top: 3px;">Force Shut Software</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="recordedVideoModal" role="dialog">
+        <input id="hdnRecordedVideoURLs" type="hidden" value="" />
+        <input id="hdnFaceNotDetectedIndexes" type="hidden" value="" />
+        <input id="hdnMoreThan1FaceDetected" type="hidden" value="" />
+        <input id="hdnFaceRecognitionFailedIndexes" type="hidden" value="" />
+        <div class="modal-dialog modal-lg" style="max-width: fit-content;">
+            <div class="modal-header" style="padding-bottom: 0; border:0">
+            </div>
+            <div class="modal-content">
+                <div class="modal-body" style="text-align: center">
+                    <div id="recordedVideoContainerDiv">
+                        <video id="recordedVideo" autoplay autoplay>
+                            <source src="" id="recordedVideoSource" type="video/webm"> Your browser does not support the
+                            video tag.
+                        </video>
+                        <div class="">
+                            <button id="btnFaceNotDetectedModal"
+                                class="btn btn-danger btn-custom waves-effect w-md waves-light m-b-5" href="#">Not
+                                looking at screen
+                                <span class="bs-badge badge-warning btnFaceNotDetectedModalBadgeClass"></span>
+                            </button>
+                            <button id="btnMoreThan1FaceDetectedModal"
+                                class="btn btn-warning btn-custom waves-effect w-md waves-light m-b-5" href="#">More
+                                than 1 face detected
+                                <span class="bs-badge badge-warning btnMoreThan1FaceDetectedModalBadgeClass"></span>
+                            </button>
+                            <button id="btnFaceRecognitionFaileddModal" style="display: none"
+                                class="btn btn-secondary btn-custom waves-effect w-md waves-light m-b-5" href="#">Face
+                                detection failed
+                                <span class="bs-badge badge-danger btnFaceRecognitionFaileddModalBadgeClass"></span>
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm btnWebCamVideoPauseClass">|| Pause</button>
+                        <button type="button" class="btn btn-success btn-sm btnWebCamVideoPlayClass">Play</button>
+                        <button type="button" class="btn btn-info btn-sm btnWebCamVideoRevind"> Rewind 10
+                            seconds</button>
+                        <button type="button" class="btn btn-info btn-sm btnWebCamVideoFastForward">Fast Forward 10
+                            seconds</button>
+                        <div id="VivaRatingsContainer" class="modal-footer" style="display:none; text-align: left">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="recordedDesktopVideoModal" role="dialog">
+        <input id="hdnRecordedDesktopVideoURLs" type="hidden" value="" />
+        <div class="modal-dialog modal-lg" style="max-width: fit-content;">
+            <div class="modal-header" style="padding-bottom: 0; border:0">
+            </div>
+            <div class="modal-content">
+                <div class="modal-body" style="text-align: center">
+                    <video id="recordedDesktopVideo" autoplay autoplay>
+                        <source src="" id="recordedDesktopVideoSource" type="video/webm"> Your browser does not support
+                        the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="studentImageModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+
+                    <div id="fullStudentImgDivContainer" style="text-align: center">
+                        <img id="fullStudentImgModalImg" src="" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var resizefunc = [];
+    </script>
+
+    <!-- Plugins  -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <!-- Popper for Bootstrap -->
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/detect.js"></script>
+    <script src="assets/js/fastclick.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.blockUI.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/jquery.nicescroll.js"></script>
+    <script src="assets/js/jquery.scrollTo.min.js"></script>
+    <script src="assets/plugins/switchery/switchery.min.js"></script>
+
+    <script src="assets/plugins/bootstrap-tagsinput/dist/bootstrap-tagsinput.min.js"></script>
+    <script type="text/javascript" src="assets/plugins/multiselect/js/jquery.multi-select.js"></script>
+    <script type="text/javascript" src="assets/plugins/jquery-quicksearch/jquery.quicksearch.js"></script>
+    <script src="assets/plugins/select2/js/select2.min.js" type="text/javascript"></script>
+    <script src="assets/plugins/bootstrap-touchspin/dist/jquery.bootstrap-touchspin.min.js"
+        type="text/javascript"></script>
+    <script src="assets/plugins/bootstrap-inputmask/bootstrap-inputmask.min.js" type="text/javascript"></script>
+
+    <script src="assets/plugins/moment/moment.js"></script>
+    <script src="assets/plugins/mjolnic-bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
+    <script src="assets/plugins/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="assets/plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+    <script src="assets/pages/jquery.form-advanced.init.js"></script>
+
+    <script src="assets/plugins/sweet-alert/sweetalert2.min.js"></script>
+    <!-- <script src="assets/pages/jquery.sweet-alert.init.js"></script> -->
+
+    <!-- Required datatable js -->
+    <script src="assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="assets/plugins/datatables/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <!-- <script src="assets/plugins/datatables/dataTables.buttons.min.js"></script> -->
+    <!-- <script src="assets/plugins/datatables/buttons.bootstrap4.min.js"></script> -->
+    <script src="assets/plugins/datatables/jszip.min.js"></script>
+    <script src="assets/plugins/datatables/pdfmake.min.js"></script>
+    <script src="assets/plugins/datatables/vfs_fonts.js"></script>
+    <script src="assets/plugins/datatables/buttons.html5.min.js"></script>
+    <script src="assets/plugins/datatables/buttons.print.min.js"></script>
+
+    <!-- Key Tables -->
+    <script src="assets/plugins/datatables/dataTables.keyTable.min.js"></script>
+
+    <!-- Responsive examples -->
+    <script src="assets/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="assets/plugins/datatables/responsive.bootstrap4.min.js"></script>
+
+    <!-- Selection table -->
+    <script src="assets/plugins/datatables/dataTables.select.min.js"></script>
+
+    <!-- Custom main Js -->
+    <script src="assets/js/jquery.core.js"></script>
+    <script src="assets/js/jquery.app.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3oAgJlrzYiIFJMmID9BXyuOLGqvAGJog"></script>
+    <script src="includes/js/firebase-app.js"></script>
+    <script src="includes/js/firebase-database.js"></script>
+
+    <script type="text/javascript" src="assets/widgets/input-switch/inputswitch.js"></script>
+    <script>
+        $(document).ready(function () {
+            function alignModal() {
+                var modalDialog = $("#webrtcModal .modal-dialog");
+                var modalContent = $("#webrtcModal .modal-content");
+                /* Applying the top margin on modal dialog to align it vertically center */
+                modalDialog.css("margin-top", Math.max(0, ($(window).height() - modalDialog.height()) / 3));
+                modalDialog.css("margin-left", Math.max(0, ($(window).width() - modalContent.width()) / 2));
+                modalDialog.css("margin-right", Math.max(0, ($(window).width() - modalContent.width()) / 2));
+            }
+            // Align modal when it is displayed
+            $(".modal").on("shown.bs.modal", alignModal);
+
+            // Align modal when user resize the window
+            $(window).on("resize", function () {
+                $(".modal:visible").each(alignModal);
+            });
+
+            var video = document.getElementById("theirVideo");
+            video.addEventListener("resize", function (event) {
+                alignModal();
+            })
+        });
+    </script>
+    </script>
+    <script>
+        var faceNotDetectedArrayCounter;
+        var moreThan1FaceDetectedArrayCounter;
+        var faceRecognitionFailedArrayCounter;
+        var recordedVideoCount;
+        var recordedDesktopVideoCount;
+
+        //var selectedFranchiseValues;
+
+        //var FranchiseNamesArray = [];
+        //FranchiseNamesArray.push("ALL");
+
+        var AssessmentConfig;
+        $.ajax(
+            {
+                url: 'assessment-config.json',
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (configAssessment) {
+                    AssessmentConfig = configAssessment;
+                }
+            });
+        $.ajax(
+            {
+                url: AssessmentConfig.GetAllExamKeys,
+                type: "GET",
+                dataType: "json",
+                async: false,
+                success: function (config) {
+                    var config = config.FirebaseKeys;
+                    firebase.initializeApp(config);
+                }
+            });
+    </script>
+    <script src="assets/includes/js/WebRTC.js"></script>
+    <script>
+        var studentKeyGlobal = '';//For shutting lightbox if student has ended the exam
+        $(document).ready(function () {
+            var refErbRTCOnlieStudents = firebase.database().ref('webrtc/students');
+            var iterationCounter;
+            var preloadedSTudentGuids = [];
+
+
+            // refErbRTCOnlieStudents.on('value', function (data) {
+            //     //Refresh the list
+            //     console.log('child_added fired');
+            //     RefreshList();
+            // });
+
+            function ReInitiateDataTableButtons(table) {
+                $('#datatable-buttons tbody').off('click', '.btnInitiateTextChatClass').on('click', '.btnInitiateTextChatClass', function () {
+                    var studentKey = $(this).data('student');
+                    var id = $(this).data('id');
+                    studentKeyGlobal = studentKey;
+                    databaseIdGlobal = id;
+                    //Open the chat form:
+                    openForm(studentKeyGlobal);
+
+                    var playerName = $(this).data('name');
+                    var playerNameNoSpace = playerName.trim().replace('\\n', '');
+                    var playerNameArray = playerNameNoSpace.split('|');
+                    var FinalPlayerName = '';
+                    if (playerNameArray.length > 1) {
+                        FinalPlayerName = playerNameArray[0];
+                    }
+                    else {
+                        FinalPlayerName = playerNameNoSpace;
+                    }
+                    $('#chatPLayerName').text('Chatting with: ' + FinalPlayerName);
+                });
+                $('#datatable-buttons tbody').off('click', '.btnRemoteProctorStudent').on('click', '.btnRemoteProctorStudent', function () {
+                    $('#chkWebcamLiveProctor').bootstrapSwitch('state', true);
+                    //$(".btnRemoteProctorStudent").unbind("click").bind("click", function () {
+                    var studentKey = $(this).data('student');
+                    studentKeyGlobal = studentKey;
+                    ConnectStudentWebrtc(studentKey, false);
+                    $('#webrtcModal').modal('show');
+
+                    var id = $(this).data('id');
+                    var CandidateImageURL = $(this).data('candidateimageurl');
+                    var Name = $(this).data('name');
+                    var EnrollmentNo = $(this).data('enrollmentno');
+                    $('#hdnId').val(id);
+                    $('#hdnUuid').val(studentKey);
+                    $('#hdnCandidateImageURL').val(CandidateImageURL);
+                    $('#imgCandidateImageURL').attr('src', CandidateImageURL);
+                    $('#spnName').text(Name);
+                    $('#spnEnrollmentNo').text(EnrollmentNo);
+
+                    $.ajax(
+                        {
+                            url: AssessmentConfig.GetPrefilledManualPrictoringFlags,
+                            type: "POST",
+                            data: {
+                                Id: id
+                            },
+                            success: function (resp) {
+                                if (resp.IsError == false) {
+                                    if (resp.IsChkManualNotLookingAtScreen === true) {
+                                        $('#chkManualNotLookingAtScreen').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualNotLookingAtScreen').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkManualNotMorethan1PersonDetected === true) {
+                                        $('#chkManualNotMorethan1PersonDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualNotMorethan1PersonDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkManualDifferentPersonDetected === true) {
+                                        $('#chkManualDifferentPersonDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualDifferentPersonDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkBookCellphoneDetected === true) {
+                                        $('#chkBookCellphoneDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkBookCellphoneDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.ProctorComment !== null) {
+                                        $('#txtProctorComment').val(resp.ProctorComment);
+                                    }
+                                    else {
+                                        $('#txtProctorComment').val('');
+                                    }
+                                }
+                                else {
+                                    console.log('Error in GetPrefilledManualPrictoringFlags: ' + resp.ErrorMsg);
+                                }
+                            },
+                            error: function (data) {
+                                console.log('Oops, something went wrong in GetPrefilledManualPrictoringFlags.ashx.');
+                            }
+                        });
+                });
+                $('#datatable-buttons tbody').off('click', '.btnRemoteProctorStudent2Way').on('click', '.btnRemoteProctorStudent2Way', function () {
+                    $('#chkWebcamLiveProctor').bootstrapSwitch('state', true);
+                    //$(".btnRemoteProctorStudent2Way").unbind("click").bind("click", function () {
+                    var studentKey = $(this).data('student');
+                    studentKeyGlobal = studentKey;
+                    ConnectStudentWebrtc(studentKey, true);
+                    $('#webrtcModal').modal('show');
+
+                    var id = $(this).data('id');
+                    var CandidateImageURL = $(this).data('candidateimageurl');
+                    var Name = $(this).data('name');
+                    var EnrollmentNo = $(this).data('enrollmentno');
+                    $('#hdnId').val(id);
+                    $('#hdnUuid').val(studentKey);
+                    $('#hdnCandidateImageURL').val(CandidateImageURL);
+                    $('#imgCandidateImageURL').attr('src', CandidateImageURL);
+                    $('#spnName').text(Name);
+                    $('#spnEnrollmentNo').text(EnrollmentNo);
+
+                    $.ajax(
+                        {
+                            url: AssessmentConfig.GetPrefilledManualPrictoringFlags,
+                            type: "POST",
+                            data: {
+                                Id: id
+                            },
+                            success: function (resp) {
+                                if (resp.IsError == false) {
+                                    if (resp.IsChkManualNotLookingAtScreen === true) {
+                                        $('#chkManualNotLookingAtScreen').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualNotLookingAtScreen').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkManualNotMorethan1PersonDetected === true) {
+                                        $('#chkManualNotMorethan1PersonDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualNotMorethan1PersonDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkManualDifferentPersonDetected === true) {
+                                        $('#chkManualDifferentPersonDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkManualDifferentPersonDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.IsChkBookCellphoneDetected === true) {
+                                        $('#chkBookCellphoneDetected').prop('checked', true);
+                                    }
+                                    else {
+                                        $('#chkBookCellphoneDetected').prop('checked', false);
+                                    }
+
+                                    if (resp.ProctorComment !== null) {
+                                        $('#txtProctorComment').val(resp.ProctorComment);
+                                    }
+                                    else {
+                                        $('#txtProctorComment').val('');
+                                    }
+                                }
+                                else {
+                                    console.log('Error in GetPrefilledManualPrictoringFlags: ' + resp.ErrorMsg);
+                                }
+                            },
+                            error: function (data) {
+                                console.log('Oops, something went wrong in GetPrefilledManualPrictoringFlags.ashx.');
+                            }
+                        });
+                });
+                $('#webrtcModal').on('hidden.bs.modal', function () {
+                    //alert('closed!'); //Close the WebRTC connection
+                    closeWebRTCPeerConnection();
+                });
+                $('#chkWebcamLiveProctor').bootstrapSwitch();
+                $('#chkWebcamLiveProctor').on('switchChange.bootstrapSwitch', function (event, state) {
+                    if (state) { //WebCam Requested
+                        GetDesktopStream(false);
+                    }
+                    else { //Desktop Requested
+                        GetDesktopStream(true);
+                    }
+                });
+                //$('#datatable-buttons tbody').off('click');
+
+                $('#datatable-buttons tbody').off('click', '.btnGeoLocation').on('click', '.btnGeoLocation', function () {
+                    var current_row = $(this).parents('tr');//Get the current row
+                    if (current_row.hasClass('child')) {//Check if the current row is a child row
+                        current_row = current_row.prev();//If it is, then point to the row before it (its 'parent')
+                    }
+                    var data = table.row(current_row).data();//At this point, current_row refers to a valid row in the table, whether is a child row (collapsed by the DataTable's responsiveness) or a 'normal' row
+                    //console.log('Row data:' + data);
+
+                    //var data = table.row($(this).parents('tr')).data();
+                    var modifiedJsonLatLng = { lat: parseFloat(data.Latitude), lng: parseFloat(data.Longitude) };
+                    //alert(jsonP.latitude + ', ' + jsonP.longitude);
+                    //location.href = 'somepage?lat=' + jsonP.latitude + "&lon=" + jsonP.longitude;
+                    var myLatLng = modifiedJsonLatLng;
+                    var mapProp = {
+                        center: myLatLng,
+                        zoom: 15,
+                        center: myLatLng
+                    };
+                    var map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+                    var marker = new google.maps.Marker({
+                        position: myLatLng,
+                        map: map,
+                        title: 'Student Location'
+                    });
+                    $('#mapsModal').modal('show');
+                });
+                $(".btnViewLocationClass").unbind("click").bind("click", function () {
+                    var jsonLatLng = $(this).data('position'); //Return come in the form of an object
+                    var modifiedJsonLatLng = { lat: jsonLatLng.latitude, lng: jsonLatLng.longitude };
+                    //alert(jsonP.latitude + ', ' + jsonP.longitude);
+                    //location.href = 'somepage?lat=' + jsonP.latitude + "&lon=" + jsonP.longitude;
+                    var myLatLng = modifiedJsonLatLng;
+                    var mapProp = {
+                        center: myLatLng,
+                        zoom: 15,
+                        center: myLatLng
+                    };
+                    var map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+                    var marker = new google.maps.Marker({
+                        position: myLatLng,
+                        map: map,
+                        title: 'Student Location'
+                    });
+                    $('#mapsModal').modal('show');
+                });
+
+                //$('.img-circle').click(function(){alert($(this).attr('src')); return false;})
+
+
+
+
+
+
+
+
+                //table.columns.adjust().draw();
+            }
+
+            // refErbRTCOnlieStudents.orderByChild('isOnline').equalTo(true).on('child_added', function (data) {
+            //     //Refresh the list
+            //     console.log('child_addedfired');
+            //     //location.href = location.href; //Refresh the entire page to refresh the datatable
+            //     var t = $('#example').DataTable();
+            //     var counter = 1;
+
+            //     $('#addRow').on('click', function () {
+            //         t.row.add([
+            //             counter + '.1',
+            //             counter + '.2',
+            //             counter + '.3',
+            //             counter + '.4',
+            //             counter + '.5'
+            //         ]).draw(false);
+
+            //         counter++;
+            //     });
+            // });
+
+            //Following was commented on 18/06/2020:
+            // refErbRTCOnlieStudents.orderByChild('isOnline').equalTo(true).on('child_changed', function (data) {
+            //     //Update the profile pict of student:
+            //     $('#' + data.val().uuid).attr('src', data.val().studentImgURL);
+            //     $("[data-student='" + data.val().uuid + "']").attr('src', data.val().studentImgURL);
+
+            //     //Update the flags of student:
+            //     $("[data-studentFaceDetection='" + data.val().uuid + "']").html(String(data.val().faceDetecetionFailedFlags ? data.val().faceDetecetionFailedFlags : 0));
+            //     $("[data-studentMoreThan1Face='" + data.val().uuid + "']").html(String(data.val().noOfFacesDetectedMorethan1Flags ? data.val().noOfFacesDetectedMorethan1Flags : 0));
+            //     $("[data-differentPerson='" + data.val().uuid + "']").html(String(data.val().noOfDifferentPersonFlags ? data.val().faceRecognitionFailedFlags : 0));
+            //     $("[data-moreThan1person='" + data.val().uuid + "']").html(String(data.val().noOfMoreThan1PersonFlags ? data.val().noOfMoreThan1PersonFlags : 0));
+            //     $("[data-bookOrCellPhone='" + data.val().uuid + "']").html(String(data.val().noOfbookOrCellPhoneFlags ? data.val().noOfbookOrCellPhoneFlags : 0));
+
+            //     //UpdateGeolocation
+            //     $("[data-updateGeolocation='" + data.val().uuid + "']").attr("data-position", JSON.stringify(data.val().position));
+
+            //     var table = $('#datatable-buttons').DataTable();
+            //     table.columns.adjust().draw(); // Redraw the DataTable
+            // });
+
+            //Commented by Neville on 21082020:
+            // refErbRTCOnlieStudents.orderByChild('isOnline').equalTo(true).on('child_removed', function (data) {
+            //     //Refresh the list
+            //     console.log('child_removed fired');
+            //     //location.href = location.href; //Refresh the entire page to refresh the datatable
+            //     //var rowIndexes = [];
+            //     var table = $('#datatable-buttons').DataTable();
+            //     table.rows(function (idx, dataIteration, node) {
+            //         if (dataIteration[20] === data.val().uuid) { //Hard Coded position 20 as having the uuid
+            //             console.log('Found ' + data.uuid + ' to delete.');
+            //             // table.row(':eq(' + idx + ')').delete({
+
+            //             // });
+            //             table.row(idx).remove().draw();
+            //             table.columns.adjust().draw(); // Redraw the DataTable
+            //             return false;
+            //         }
+
+            //     });
+
+            //     if (studentKeyGlobal === data.val().uuid) {
+            //         $('#mapsModal').modal('hide');
+            //         $('#webrtcModal').modal('hide');
+            //     }
+            // });
+
+            var UniqueCandidateList = [];
+            function RefreshList() {
+                refErbRTCOnlieStudents.orderByChild('isOnline').equalTo(true).once('value').then(function (snapshot) {
+                    var studentsObj = snapshot.val();
+                    console.log(studentsObj);
+                    if (studentsObj) {
+                        var studentObjArray = Object.entries(studentsObj);
+                        iterationCounter = 0;
+                        var tableBody = document.getElementById("datatable-buttons").getElementsByTagName('tbody')[0];
+                        //console.log(JSON.stringify(studentObjArray[0]));
+                        var MappedToUsernamesCommaSep = sessionStorage.getItem("MappedToUsernamesCommaSep");
+                        var MappedToUsernamesCommaSepArray = null;
+                        if (MappedToUsernamesCommaSep != null) {
+                            MappedToUsernamesCommaSepArray = MappedToUsernamesCommaSep.toLocaleUpperCase().split(',');
+                        }
+                        var StudentObjectsArrayFiltered = [];
+                        studentObjArray.forEach(function (student) {
+                            preloadedSTudentGuids.push(student[1].uuid);
+                            if (student[1].isOnline == true && student[1].Name != undefined) { //Only display thos who are currently online
+                                StudentObjectsArrayFiltered.push(student);
+                            }
+                        });
+
+                        StudentObjectsArrayFiltered = StudentObjectsArrayFiltered.sort((a, b) => a[1].Name.localeCompare(b[1].Name));
+                        StudentObjectsArrayFiltered.forEach(function (student) {
+                            // studentObjArray.forEach(function (student) {
+                            if (UniqueCandidateList.includes(student[1].uuid) == false) {
+                                UniqueCandidateList.push(student[1].uuid);
+
+                                preloadedSTudentGuids.push(student[1].uuid);
+                                if (student[1].isOnline == true && student[1].Name !== 'undefined' && student[1].Name !== undefined && student[1].HasExamActuallyStarted && student[1].HasExamActuallyStarted == true) { //Only display thos who are currently online
+                                    if (MappedToUsernamesCommaSep != null && MappedToUsernamesCommaSepArray.includes(student[1].UniversityCode.toLocaleUpperCase())) {
+
+                                        //console.log(JSON.stringify(student));
+                                        var row = tableBody.insertRow(iterationCounter++);
+                                        var studentImg = row.insertCell(0);
+                                        var chatIconCell = row.insertCell(1);
+                                        var name = row.insertCell(2);
+                                        // var faceDetection = row.insertCell(1);
+                                        // var moreThan1Face = row.insertCell(2);
+                                        // var differentPerson = row.insertCell(3);
+                                        // var moreThan1person = row.insertCell(4);
+                                        // var bookOrCellPhone = row.insertCell(5);
+                                        var viewLocationCell = row.insertCell(3);
+                                        var remoteProctorCell = row.insertCell(4);
+                                        var remoteProctor2WayCell = row.insertCell(5);
+
+                                        var examTitle = row.insertCell(6);
+                                        var universityCode = row.insertCell(7);
+                                        // var batch = row.insertCell(11);
+                                        // var course = row.insertCell(12);
+                                        // var term = row.insertCell(13);
+                                        // var subject = row.insertCell(14);
+                                        // var examName = row.insertCell(15);
+                                        // var enrolmentNumber = row.insertCell(16);
+
+                                        // var studentId = row.insertCell(18);
+                                        // var attemptNumber = row.insertCell(19);
+                                        var altDeviceStatus = row.insertCell(8);
+                                        var altDeviceDisconnectedSeconds = row.insertCell(9);
+                                        var txtChatCell = row.insertCell(10);
+
+                                        var uuid = row.insertCell(11);
+                                        var CandidateImageURL = row.insertCell(12);
+
+                                        if (student[1].IsDesktop && student[1].IsDesktop == true) {
+                                            //Desktop
+                                            studentImg.innerHTML = '<div style="width:100%; text-align:center;"><div class="status-badge"><img id=' + student[1].uuid + ' data-student=' + student[1].uuid + ' class="img-circle img-circle-studentimgClass" width="40" src=' + 'https://eduquityblobstorlivefeed.blob.core.windows.net/periodicimages/' + student[1].webrtcGuid + '.jpg' + ' alt=""/><div class="small-badge bg-green fadeTogglePicClass"></div></div></div>';
+                                            altDeviceStatus.innerHTML = '<span class="' + (student[1].AlternateDeviceConnectionStatus ? (student[1].AlternateDeviceConnectionStatus == 'Connected' ? 'badge-success' : 'badge-danger') : 'badge-warning') + '"' + ' data-bookOrCellPhone=' + student[1].uuid + '>' + String(student[1].AlternateDeviceConnectionStatus ? student[1].AlternateDeviceConnectionStatus : 'PENDING') + '</span>';
+                                            altDeviceDisconnectedSeconds.innerHTML = '<span class="' + (student[1].AlternateDeviceDisconnedctedForSeconds ? (student[1].AlternateDeviceDisconnedctedForSeconds < 10 ? 'badge-success' : 'badge-danger') : (student[1].AlternateDeviceConnectionStatus ? 'badge-success' : 'badge-warning')) + '"' + ' data-bookOrCellPhone=' + student[1].uuid + '"' + ' data-bookOrCellPhone=' + student[1].uuid + '>' + String(student[1].AlternateDeviceDisconnedctedForSeconds ? student[1].AlternateDeviceDisconnedctedForSeconds : '-') + '</span>';
+                                            if (student[1].readByProctor != undefined && student[1].readByProctor == false) {
+                                                chatIconCell.innerHTML = "<img id=" + student[1].uuid + " class='ChatIconImgClass' src='includes/images/chat-icon.png' />";
+                                            }
+                                            else {
+                                                chatIconCell.innerHTML = "<img id=" + student[1].uuid + " class='ChatIconImgClass' src='includes/images/chat-icon.png' style='display:none' />";
+                                            }
+                                            txtChatCell.innerHTML = "<button type='button' class='btn btn-info btn-sm btnInitiateTextChatClass' data-student='" + student[1].uuid + "' data-id='" + JSON.stringify(student[1].webrtcId) + "'" + " data-name=" + JSON.stringify(student[1].Name) + ">Chat</button>";
+                                        }
+                                        else {
+                                            //Alternate device:
+                                            studentImg.innerHTML = '<div style="width:100%; text-align:center;"><div class="status-badge"><img id=' + student[1].uuid + ' data-student=' + student[1].uuid + ' class="img-circle img-circle-studentimgClass" width="40" src=' + 'https://eduquityblobstorlivefeed.blob.core.windows.net/periodicimages/LiveAltDeviceImages/' + student[1].webrtcGuid + '.jpg' + ' alt=""/><div class="small-badge bg-green fadeTogglePicClass"></div></div></div>';
+                                            altDeviceStatus.innerHTML = '-';
+                                            altDeviceDisconnectedSeconds.innerHTML = '-';
+                                            chatIconCell.innerHTML = '-';
+                                            txtChatCell.innerHTML = '-';
+                                        }
+                                        name.innerHTML = student[1].Name;
+
+                                        // faceDetection.innerHTML = '<span class="badge-danger"' + ' data-studentFaceDetection=' + student[1].uuid + '>' + String(student[1].faceDetecetionFailedFlags ? student[1].faceDetecetionFailedFlags : 0) + '</span>';
+                                        // moreThan1Face.innerHTML = '<span class="badge-danger"' + ' data-studentMoreThan1Face=' + student[1].uuid + '>' + String(student[1].noOfFacesDetectedMorethan1Flags ? student[1].noOfFacesDetectedMorethan1Flags : 0) + '</span>';
+                                        // differentPerson.innerHTML = '<span class="badge-danger"' + ' data-differentPerson=' + student[1].uuid + '>' + String(student[1].faceRecognitionFailedFlags ? student[1].faceRecognitionFailedFlags : 0) + '</span>';
+                                        // moreThan1person.innerHTML = '<span class="badge-danger"' + ' data-moreThan1person=' + student[1].uuid + '>' + String(student[1].noOfMoreThan1PersonFlags ? student[1].noOfMoreThan1PersonFlags : 0) + '</span>';
+                                        // bookOrCellPhone.innerHTML = '<span class="badge-danger"' + ' data-bookOrCellPhone=' + student[1].uuid + '>' + String(student[1].noOfbookOrCellPhoneFlags ? student[1].noOfbookOrCellPhoneFlags : 0) + '</span>';
+
+                                        viewLocationCell.innerHTML = "<button type='button' class='btn btn-primary btn-sm btnViewLocationClass' data-updateGeolocation=" + student[1].uuid + "  data-position='" + JSON.stringify(student[1].position) + "'>View Geo Location</button>";
+                                        remoteProctorCell.innerHTML = "<button type='button' class='btn btn-info btn-sm btnRemoteProctorStudent' data-student=" + JSON.stringify(student[1].uuid) + " data-id=" + JSON.stringify(student[1].webrtcId) + " data-candidateimageurl=" + JSON.stringify(student[1].CandidateImageURL) + " data-name=" + JSON.stringify(student[1].Name) + " data-enrollmentno=" + JSON.stringify(student[1].EnrolmentNumber) + ">Remote Proctor Student</button>";
+                                        remoteProctor2WayCell.innerHTML = "<button type='button' class='btn btn-info btn-sm btnRemoteProctorStudent2Way' data-student=" + JSON.stringify(student[1].uuid) + " data-id=" + JSON.stringify(student[1].webrtcId) + " data-candidateimageurl=" + JSON.stringify(student[1].CandidateImageURL) + " data-name=" + JSON.stringify(student[1].Name) + " data-enrollmentno=" + JSON.stringify(student[1].EnrolmentNumber) + ">Remote Proctor Student</button>";
+
+                                        examTitle.innerHTML = student[1].ExamTitle;
+                                        universityCode.innerHTML = student[1].UniversityCode;
+                                        // batch.innerHTML = student[1].Batch;
+                                        // course.innerHTML = student[1].Course;
+                                        // term.innerHTML = student[1].Term;
+                                        // subject.innerHTML = student[1].Subject;
+                                        // examName.innerHTML = student[1].ExamName;
+                                        // enrolmentNumber.innerHTML = student[1].EnrolmentNumber;
+
+                                        // studentId.innerHTML = student[1].StudentId;
+                                        // attemptNumber.innerHTML = student[1].AttemptNumber;
+                                        uuid.innerHTML = student[1].uuid;
+                                        CandidateImageURL.innerHTML = student[1].CandidateImageURL;
+
+                                        //BindAllTableClickEvents();
+
+                                        //Message notifications:
+                                        var receiveMessageReferenceTemp = firebase.database().ref('webrtc/students/' + student[1].uuid);
+                                        receiveMessageReferenceTemp.child('webrtcmessage').on('value', function (snapshot) {
+                                            console.log('Message received...');
+                                            receiveMessageReferenceTemp.child('readByProctor').once('value', function (snapshotIsReadAlready) {
+                                                if (snapshotIsReadAlready.val() && snapshotIsReadAlready.val() == true) {
+                                                    // Do nothing, the Proctor has already ready read the message
+                                                    console.log('Message already read by proctor...');
+                                                }
+                                                else {
+                                                    //alert('Message Received: ' + (snapshot.val()))
+                                                    if (snapshot.val()) {
+                                                        addNotification(student[1].webrtcId + "|" + student[1].uuid, snapshot.val(), student[1].Name);
+                                                        $('#' + student[1].uuid + '.ChatIconImgClass').css('display', 'block');
+                                                    }
+
+                                                }
+                                            });
+                                        });
+                                    }
+                                }
+                            }
+
+                        });
+                        //////
+                    }
+                    var table = $('#datatable-buttons').DataTable({
+                        dom: 'Bfrtip',
+                        lengthChange: true,
+                        order: [], //Initial no order.
+                        aaSorting: [],
+                        pageLength: 25,
+                        autoWidth: true,
+
+                        // select: {
+                        //     style: 'single'
+                        // },
+                        destroy: true,
+
+
+                        drawCallback: function () {
+                            //console.log('In drawCallback')
+                            //ReInitiateDataTableButtons();
+                            //alert('hi');
+                            //Lazy Load the profile pic:
+                            $('#datatable-buttons tbody').off('click', 'td[tabindex="0"]').on('click', 'td[tabindex="0"]', function () {
+                                if ($(this).closest('tr').next('.child').find('.btnViewPeriodicImages').length > 0) {
+                                    var url = $(this).closest('tr').next('.child').find('.btnViewPeriodicImages').attr('lazysrc');
+                                    $(this).closest('tr').next('.child').find('.btnViewPeriodicImages').attr('src', url);
+                                }
+                                else if ($(this).closest('tr').find('.btnViewPeriodicImages').length > 0) {
+                                    var url = $(this).closest('tr').find('.btnViewPeriodicImages').attr('lazysrc');
+                                    $(this).closest('tr').find('.btnViewPeriodicImages').attr('src', url);
+                                }
+                            });
+
+                            // $('.btnViewPeriodicImages').each(function () {
+                            //     var url = $(this).attr('lazysrc');
+                            //     $(this).attr('src', url);
+                            // });
+                        }
+                    });
+                    table.on('responsive-resize', function (e, datatable, columns) {
+                        // var count = columns.reduce(function (a, b) {
+                        //     return b === false ? a + 1 : a;
+                        // }, 0);
+                        // console.log(count + ' column(s) are hidden');
+                        //alert('Resized!');
+                        console.log("in table.on('responsive-resize'");
+                        ReInitiateDataTableButtons(datatable);
+                    });
+                    ReInitiateDataTableButtons(table);
+
+                    //Commented by Neville on 21082020:
+                    // refErbRTCOnlieStudents.orderByChild('isOnline').equalTo(true).on('child_added', function (data) {
+                    //     if (data.val().UniversityCode !== undefined) {
+
+                    //         //Refresh the list
+                    //         console.log('child_addedfired');
+                    //         if (preloadedSTudentGuids.includes(data.val().uuid)) {
+                    //             console.log('Student with uuid ' + data.val().uuid + ' exists so not added');
+                    //             return;
+                    //         }
+                    //         else {
+                    //             console.log('New Student with uuid ' + data.val().uuid + ' added');
+                    //             var t = $('#datatable-buttons').DataTable({
+                    //                 dom: 'Bfrtip',
+                    //                 lengthChange: true,
+                    //                 order: [], //Initial no order.
+                    //                 aaSorting: [],
+                    //                 pageLength: 25,
+                    //                 autoWidth: true,
+
+                    //                 // select: {
+                    //                 //     style: 'single'
+                    //                 // },
+                    //                 destroy: true,
+
+
+                    //                 drawCallback: function () {
+                    //                     //console.log('In drawCallback')
+                    //                     //ReInitiateDataTableButtons();
+                    //                     //alert('hi');
+                    //                     //Lazy Load the profile pic:
+                    //                     $('#datatable-buttons tbody').off('click', 'td[tabindex="0"]').on('click', 'td[tabindex="0"]', function () {
+                    //                         if ($(this).closest('tr').next('.child').find('.btnViewPeriodicImages').length > 0) {
+                    //                             var url = $(this).closest('tr').next('.child').find('.btnViewPeriodicImages').attr('lazysrc');
+                    //                             $(this).closest('tr').next('.child').find('.btnViewPeriodicImages').attr('src', url);
+                    //                         }
+                    //                         else if ($(this).closest('tr').find('.btnViewPeriodicImages').length > 0) {
+                    //                             var url = $(this).closest('tr').find('.btnViewPeriodicImages').attr('lazysrc');
+                    //                             $(this).closest('tr').find('.btnViewPeriodicImages').attr('src', url);
+                    //                         }
+                    //                     });
+
+                    //                     // $('.btnViewPeriodicImages').each(function () {
+                    //                     //     var url = $(this).attr('lazysrc');
+                    //                     //     $(this).attr('src', url);
+                    //                     // });
+                    //                 }
+                    //             });
+                    //             t.on('responsive-resize', function (e, datatable, columns) {
+                    //                 // var count = columns.reduce(function (a, b) {
+                    //                 //     return b === false ? a + 1 : a;
+                    //                 // }, 0);
+                    //                 // console.log(count + ' column(s) are hidden');
+                    //                 //alert('Resized!');
+                    //                 console.log("in table.on('responsive-resize'");
+                    //                 ReInitiateDataTableButtons(datatable);
+                    //             });
+                    //             t.row.add([
+                    //                 '<div style="width:100%; text-align:center;"><div class="status-badge"><img id=' + data.val().uuid + ' data-student=' + data.val().uuid + ' class="img-circle img-circle-studentimgClass" width="40" src=' + data.val().studentImgURL + ' alt=""/><div class="small-badge bg-green fadeTogglePicClass"></div></div></div>',
+                    //                 '<span class="badge-danger"' + ' data-studentFaceDetection=' + data.val().uuid + '>' + String(data.val().faceDetecetionFailedFlags ? data.val().faceDetecetionFailedFlags : 0) + '</span>',
+                    //                 '<span class="badge-danger"' + ' data-studentMoreThan1Face=' + data.val().uuid + '>' + String(data.val().noOfFacesDetectedMorethan1Flags ? data.val().noOfFacesDetectedMorethan1Flags : 0) + '</span>',
+                    //                 '<span class="badge-danger"' + ' data-differentPerson=' + data.val().uuid + '>' + String(data.val().faceRecognitionFailedFlags ? data.val().faceRecognitionFailedFlags : 0) + '</span>',
+                    //                 '<span class="badge-danger"' + ' data-moreThan1person=' + data.val().uuid + '>' + String(data.val().noOfMoreThan1PersonFlags ? data.val().noOfMoreThan1PersonFlags : 0) + '</span>',
+                    //                 '<span class="badge-danger"' + ' data-bookOrCellPhone=' + data.val().uuid + '>' + String(data.val().noOfbookOrCellPhoneFlags ? data.val().noOfbookOrCellPhoneFlags : 0) + '</span>',
+                    //                 "<button type='button' class='btn btn-primary btn-sm btnViewLocationClass' data-updateGeolocation=" + data.val().uuid + " data-position='" + JSON.stringify(data.val().position) + "'>View Geo Location</button>",
+                    //                 "<button type='button' class='btn btn-info btn-sm btnRemoteProctorStudent' data-student=" + JSON.stringify(data.val().uuid) + " data-id=" + JSON.stringify(data.val().webrtcId) + ">Remote Proctor Student</button>",
+                    //                 "<button type='button' class='btn btn-info btn-sm btnRemoteProctorStudent2Way' data-student=" + JSON.stringify(data.val().uuid) + " data-id=" + JSON.stringify(data.val().webrtcId) + ">Remote Proctor Student</button>",
+                    //                 data.val().ExamTitle,
+                    //                 data.val().UniversityCode,
+                    //                 data.val().Batch,
+                    //                 data.val().Course,
+                    //                 data.val().Term,
+                    //                 data.val().Subject,
+                    //                 data.val().ExamName,
+                    //                 data.val().EnrolmentNumber,
+                    //                 data.val().Name,
+                    //                 data.val().StudentId,
+                    //                 data.val().AttemptNumber,
+                    //                 data.val().uuid
+                    //             ]).draw(false);
+                    //             t.columns.adjust().draw(); // Redraw the DataTable
+                    //             ReInitiateDataTableButtons(t);
+                    //         }
+                    //         //location.href = location.href; //Refresh the entire page to refresh the datatable
+                    //     }
+                    // });
+
+
+
+                    //table.columns.adjust().draw();
+                    console.log("Initiating Original ReInitiateDataTableButtons(table);");
+                    ReInitiateDataTableButtons(table);
+                });
+
+            }
+
+            RefreshList();
+            $('.btnWebCamVideoPauseClass').click(function () {
+                var player = document.getElementById('recordedVideo');
+                player.pause();
+                $('.btnWebCamVideoPlayClass').prop('disabled', false);
+                $('.btnWebCamVideoPauseClass').prop('disabled', true);
+            });
+            $('.btnWebCamVideoPlayClass').click(function () {
+                var player = document.getElementById('recordedVideo');
+                player.play();
+                $('.btnWebCamVideoPlayClass').prop('disabled', true);
+                $('.btnWebCamVideoPauseClass').prop('disabled', false);
+            });
+            $('.btnWebCamVideoFastForward').click(function () {
+                var recordedwebcamurls = $('#hdnRecordedVideoURLs').val();
+                var recordedwebcamurlsArray = recordedwebcamurls.split(",");
+                var webmVid = document.getElementById('recordedVideoSource');
+                $(webmVid).attr('src', recordedwebcamurlsArray[recordedVideoCount++]);
+                console.log('Currently playing index: ' + (recordedVideoCount - 1));
+                var player = document.getElementById('recordedVideo');
+                player.load();
+                if (recordedVideoCount >= recordedwebcamurlsArray.length) {
+                    $(this).prop('disabled', true);
+                }
+                if (recordedVideoCount > 1) {
+                    $('.btnWebCamVideoRevind').prop('disabled', false);
+                }
+            });
+            $('.btnWebCamVideoRevind').click(function () {
+                var recordedwebcamurls = $('#hdnRecordedVideoURLs').val();
+                var recordedwebcamurlsArray = recordedwebcamurls.split(",");
+                var webmVid = document.getElementById('recordedVideoSource');
+                $(webmVid).attr('src', recordedwebcamurlsArray[recordedVideoCount--]);
+                console.log('Currently playing index: ' + (recordedVideoCount - 1));
+                var player = document.getElementById('recordedVideo');
+                player.load();
+                if (recordedVideoCount <= 1) {
+                    $(this).prop('disabled', true);
+                }
+                if (recordedVideoCount < recordedwebcamurlsArray.length) {
+                    $('.btnWebCamVideoFastForward').prop('disabled', false);
+                    $('.btnWebCamVideoRevind').prop('disabled', false);
+                }
+            });
+            $('#chkManualNotLookingAtScreen').change(function () {
+                var isChecked = this.checked;
+                var IsFlagged;
+                if (isChecked === true) {
+                    IsFlagged = "YES";
+                }
+                else {
+                    IsFlagged = "NO";
+                }
+                var ProctorLoginId = sessionStorage.getItem("Username");
+                var Id = $('#hdnId').val();
+
+                $.ajax(
+                    {
+                        url: AssessmentConfig.ManualFlagNotLookingAtScreen,
+                        type: "POST",
+                        data: {
+                            Id: Id,
+                            ProctorLoginId: ProctorLoginId,
+                            IsFlagged: IsFlagged
+                        },
+                        success: function (resp) {
+                            console.log('resp from ManualFlagNotLookingAtScreen.ashx: ' + resp);
+                            swal("Success!", resp, "success");
+                        },
+                        error: function (data) {
+                            console.log('Oops, something went wrong in ManualFlagNotLookingAtScreen.ashx.');
+                        }
+                    });
+            });
+            $('#chkManualNotMorethan1PersonDetected').change(function () {
+                var isChecked = this.checked;
+                var IsFlagged;
+                if (isChecked === true) {
+                    IsFlagged = "YES";
+                }
+                else {
+                    IsFlagged = "NO";
+                }
+                var ProctorLoginId = sessionStorage.getItem("Username");
+                var Id = $('#hdnId').val();
+
+                $.ajax(
+                    {
+                        url: AssessmentConfig.ManualFlagMoreThan1PersonDetected,
+                        type: "POST",
+                        data: {
+                            Id: Id,
+                            ProctorLoginId: ProctorLoginId,
+                            IsFlagged: IsFlagged
+                        },
+                        success: function (resp) {
+                            console.log('resp from ManualFlagMoreThan1PersonDetected.ashx: ' + resp);
+                            swal("Success!", resp, "success");
+                        },
+                        error: function (data) {
+                            console.log('Oops, something went wrong in ManualFlagMoreThan1PersonDetected.ashx.');
+                        }
+                    });
+            });
+            $('#chkManualDifferentPersonDetected').change(function () {
+                var isChecked = this.checked;
+                var IsFlagged;
+                if (isChecked === true) {
+                    IsFlagged = "YES";
+                }
+                else {
+                    IsFlagged = "NO";
+                }
+                var ProctorLoginId = sessionStorage.getItem("Username");
+                var Id = $('#hdnId').val();
+
+                $.ajax(
+                    {
+                        url: AssessmentConfig.ManualFlagDifferentPersonDetected,
+                        type: "POST",
+                        data: {
+                            Id: Id,
+                            ProctorLoginId: ProctorLoginId,
+                            IsFlagged: IsFlagged
+                        },
+                        success: function (resp) {
+                            console.log('resp from ManualFlagDifferentPersonDetected.ashx: ' + resp);
+                            swal("Success!", resp, "success");
+                        },
+                        error: function (data) {
+                            console.log('Oops, something went wrong in ManualFlagDifferentPersonDetected.ashx.');
+                        }
+                    });
+            });
+            $('#chkBookCellphoneDetected').change(function () {
+                var isChecked = this.checked;
+                var IsFlagged;
+                if (isChecked === true) {
+                    IsFlagged = "YES";
+                }
+                else {
+                    IsFlagged = "NO";
+                }
+                var ProctorLoginId = sessionStorage.getItem("Username");
+                var Id = $('#hdnId').val();
+
+                $.ajax(
+                    {
+                        url: AssessmentConfig.ManualFlagBookCellphoneDetected,
+                        type: "POST",
+                        data: {
+                            Id: Id,
+                            ProctorLoginId: ProctorLoginId,
+                            IsFlagged: IsFlagged
+                        },
+                        success: function (resp) {
+                            console.log('resp from ManualFlagBookCellphoneDetected.ashx: ' + resp);
+                            swal("Success!", resp, "success");
+                        },
+                        error: function (data) {
+                            console.log('Oops, something went wrong in ManualFlagBookCellphoneDetected.ashx.');
+                        }
+                    });
+            });
+            $('#btnPauseExam').click(function () {
+                PauseExam($('#hdnUuid').val());
+                swal("Paused Successfully", "The student's exam has been paused.", "success");
+            });
+            $('#btnResumeExam').click(function () {
+                ResumeExam($('#hdnUuid').val());
+                swal("Resumed Successfully", "The student's exam has been resumed.", "success");
+            });
+            $('#btnForceShutSoftware').click(function () {
+                ForceShutSoftware($('#hdnUuid').val());
+                swal("Force Shut Software", "The student's exam software will be shut.", "success");
+            });
+            $('#btnSubmitComment').click(function () {
+                var ProctorLoginId = sessionStorage.getItem("Username");
+                var Id = $('#hdnId').val();
+                var ProctorComment = $('#txtProctorComment').val();
+                if (ProctorComment !== '') {
+                    $.ajax(
+                        {
+                            url: AssessmentConfig.ManualFlagProctorComment,
+                            type: "POST",
+                            data: {
+                                Id: Id,
+                                ProctorComment: ProctorComment,
+                                ProctorLoginId: ProctorLoginId
+                            },
+                            success: function (resp) {
+                                console.log('resp from ManualFlagProctorComment.ashx: ' + resp);
+                                //Inform
+                                PostProctorMessageToStudent($('#hdnUuid').val(), ProctorComment);
+                                swal("Success!", resp, "success");
+                            },
+                            error: function (data) {
+                                console.log('Oops, something went wrong in ManualFlagProctorComment.ashx.');
+                            }
+                        });
+                }
+                else {
+                    alert('Please enter a comment to submit.');
+                }
+            })
+        });
+        function myHandler(e) {
+            if (!e) {
+                e = window.event;
+            }
+            var recordedwebcamurls = $('#hdnRecordedVideoURLs').val();
+            var recordedwebcamurlsArray = recordedwebcamurls.split(",");
+            if (recordedVideoCount <= recordedwebcamurlsArray.length) {
+                var webmVid = document.getElementById('recordedVideoSource');
+                $(webmVid).attr('src', recordedwebcamurlsArray[recordedVideoCount++]);
+                console.log('Currently playing index: ' + (recordedVideoCount - 1));
+                var player = document.getElementById('recordedVideo');
+                player.load();
+                //player.play();
+                $('.btnWebCamVideoFastForward').prop('disabled', false)
+            }
+            else {
+                $('.btnWebCamVideoFastForward').prop('disabled', true)
+            }
+            $('.btnWebCamVideoRevind').prop('disabled', false);
+        }
+        function myDesktopVideoHandler(e) {
+            if (!e) {
+                e = window.event;
+            }
+            var recordeddesktopurls = $('#hdnRecordedDesktopVideoURLs').val();
+            var recordeddesktopurlsArray = recordeddesktopurls.split(",");
+            if (recordedDesktopVideoCount >= recordeddesktopurlsArray.length) {
+                recordedDesktopVideoCount = 0;
+            }
+            var webmVid = document.getElementById('recordedDesktopVideoSource');
+            $(webmVid).attr('src', recordeddesktopurlsArray[recordedDesktopVideoCount++]);
+            console.log('Currently playing desktop index: ' + (recordedDesktopVideoCount - 1));
+            var player = document.getElementById('recordedDesktopVideo');
+            player.load();
+            //player.play();
+        }
+    </script>
+    <style>
+        #btnLogout:hover {
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        $('#btnLogout').click(function () {
+            window.parent.postMessage({
+                'msg': 'logoutclicked'
+            }, "*");
+        })
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Button used to open the chat form - fixed at the bottom of the page */
+        .open-button {
+            background-color: #555;
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            cursor: pointer;
+            opacity: 0.8;
+            position: fixed;
+            bottom: 23px;
+            right: 28px;
+            width: 280px;
+        }
+
+        /* The popup chat - hidden by default */
+        .chat-popup {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            right: 15px;
+            border: 3px solid #f1f1f1;
+            z-index: 9;
+        }
+
+        /* Add styles to the form container */
+        .form-container {
+            max-width: 300px;
+            padding: 10px;
+            background-color: white;
+        }
+
+        /* Full-width textarea */
+        .form-container textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0 22px 0;
+            border: none;
+            /* background: #f1f1f1; */
+            resize: none;
+            min-height: 200px;
+        }
+
+        /* When the textarea gets focus, do something */
+        .form-container textarea:focus {
+            background-color: #ddd;
+            outline: none;
+        }
+
+        /* Set a style for the submit/send button */
+        .form-container .btn {
+            background-color: #04AA6D;
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* Add a red background color to the cancel button */
+        .form-container .cancel {
+            background-color: red;
+        }
+
+        .form-container .qrcode {
+            background-color: blue;
+        }
+
+        /* Add some hover effects to buttons */
+        .form-container .btn:hover,
+        .open-button:hover {
+            opacity: 1;
+        }
+    </style>
+    <div class="chat-popup" id="myForm" style="z-index: 99999; background-color: wheat;">
+        <h5 id="chatPLayerName"></h5>
+        <form id="ChatForm" action="/" class="form-container">
+            <!-- <h1>Chat</h1> -->
+
+            <!-- <label for="msg"><b>Message</b></label> -->
+            <div id="MessagesDiv" style="width:100%;height: 250px;overflow-y: scroll; background: #f1f1f1;">
+
+            </div>
+            <textarea id="inputTextarea" placeholder="Type message.." name="msg" required></textarea>
+
+            <button id="btnSend" type="submit" class="btn" style="height: auto;">Send</button>
+            <!-- <button id="btnDisplayQRCode" type="submit" class="btn qrcode" style="height: auto;">Display QR Code to
+                Player</button> -->
+            <button type="button" class="btn cancel" onclick="closeForm()" style="height: auto;">Close</button>
+        </form>
+    </div>
+    <script>
+        var sendMessageReference;
+        var receiveMessageReference
+        function openForm(studentKeyGlobal) {
+            $('#MessagesDiv').html('');
+            //Start receiving messages:
+            if (receiveMessageReference) {
+                receiveMessageReference.child('webrtcmessage').off();
+                receiveMessageReference = undefined;
+            }
+            receiveMessageReference = firebase.database().ref('webrtc/students/' + studentKeyGlobal);
+
+            receiveMessageReference.child('webrtcmessage').on('value', function (snapshot) {
+                console.log('Message received...');
+                if (snapshot.val() != null) {
+                    $('#MessagesDiv').html(snapshot.val());
+                }
+                else {
+                    $('#MessagesDiv').html('');
+                }
+                //Newly added to show that the proctor has read the message:
+                receiveMessageReference.update({ 'readByProctor': true });
+                $('#' + studentKeyGlobal + '.ChatIconImgClass').css('display', 'none')
+
+                var MessagesDiv = document.getElementById('MessagesDiv');
+                var ScrollHeight = MessagesDiv.scrollHeight;
+                MessagesDiv.scroll({ top: ScrollHeight, behavior: 'smooth' });
+            });
+
+
+            //   document.getElementById("myForm").style.display = "block";
+            $('#myForm').fadeIn();
+            var MessagesDiv = document.getElementById('MessagesDiv');
+            var ScrollHeight = MessagesDiv.scrollHeight;
+            MessagesDiv.scroll({ top: ScrollHeight, behavior: 'smooth' });
+        }
+
+        function closeForm() {
+            // document.getElementById("myForm").style.display = "none";
+            $('#myForm').fadeOut();
+            // sendMessageReference = undefined;
+            // receiveMessageReference = undefined;
+
+            if (sendMessageReference) {
+                sendMessageReference.child('webrtcmessage').off();
+            }
+
+            if (receiveMessageReference) {
+                receiveMessageReference.child('webrtcmessage').off();
+
+            }
+
+            sendMessageReference = undefined;
+            receiveMessageReference = undefined;
+
+            const localstudentKeyGlobal = studentKeyGlobal;
+            console.log('localstudentKeyGlobal in Close set: ' + localstudentKeyGlobal)
+            var receiveMessageReferenceTemp = firebase.database().ref('webrtc/students/' + localstudentKeyGlobal);
+            receiveMessageReferenceTemp.child('webrtcmessage').on('value', function (snapshot) {
+                console.log('Message received...');
+                receiveMessageReferenceTemp.child('readByProctor').once('value', function (snapshotIsReadAlready) {
+                    if (snapshotIsReadAlready.val() && snapshotIsReadAlready.val() == true) {
+                        // Do nothing, the Proctor has already ready read the message
+                        console.log('Message already read by proctor...');
+                    }
+                    else {
+                        //alert('Message Received: ' + (snapshot.val()))
+                        if (snapshot.val()) {
+                            receiveMessageReferenceTemp.child('Name').once('value', function (snapshotName) {
+                                addNotification(databaseIdGlobal + "|" + localstudentKeyGlobal, snapshot.val(), snapshotName.val());
+                                $('#' + localstudentKeyGlobal + '.ChatIconImgClass').css('display', 'block');
+                            });
+                        }
+
+                    }
+                });
+            });
+
+        }
+
+
+        //$('#MessagesDiv').html('<strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br /><strong>Proctor</strong>: Hi Please do not cheat!<br /><strong>Student</strong>:Okay, i will keep that in mind sir<br />');
+
+
+        // ipcRenderer.on('webrtcmessagefrommain', function (evt, message) {
+        //     console.log(message); // Returns: {'SAVED': 'File Saved'}
+
+        //     $('#MessagesDiv').html(message);
+
+        //     $('#myForm').fadeIn();
+        //     var MessagesDiv = document.getElementById('MessagesDiv');
+        //     var ScrollHeight = MessagesDiv.scrollHeight;
+        //     MessagesDiv.scroll({ top: ScrollHeight, behavior: 'smooth' });
+        // });
+
+        $('#btnSend').click(function (e) {
+            e.preventDefault();
+
+            // var frameId = document.getElementById('iframe_id');
+            // frameId.contentWindow.postMessage({
+            //     'msg': 'SendMessage',
+            //     'text': $('#inputTextarea').val()
+            // }, '*');
+            //RendererJsRemoteProctoring.SendMessage($('#MessagesDiv').html() + '<br /><strong>Student</strong>: ' + $('#inputTextarea').val());
+
+
+            // if (sendMessageReference) {
+            //     sendMessageReference.child('webrtcmessage').off();
+            //     sendMessageReference = undefined;
+            // }
+
+            var InputText = $('#inputTextarea').val();
+            sendMessageReference = firebase.database().ref('webrtc/students/' + studentKeyGlobal);
+            sendMessageReference.update({ 'webrtcmessage': $('#MessagesDiv').html() + '<br /><strong>Proctor</strong>: ' + $('#inputTextarea').val(), 'readByProctor': true }
+                , (error) => {
+                    if (error) {
+                        // The write failed...
+                    } else {
+                        // Data saved successfully!
+                        $('#inputTextarea').val('');
+                    }
+                });
+
+            $.ajax(
+                {
+                    url: AssessmentConfig.Chat,
+                    type: "POST",
+                    data: {
+                        Id: databaseIdGlobal, ChatText: localStorage.getItem("Username") + ': ' + InputText, LoginGuid: localStorage.getItem("LoginGuid"),
+                        AccessKey: localStorage.getItem("AccessKey"),
+                        JWT: localStorage.getItem("JWT")
+                    },
+                    success: function (result) {
+                        //console.log(result);
+                        if (result.IsError === false) {
+                            //Perfect, do nothing
+                        }
+                        else {
+                            console.log("Error in saving chat: " + result.ErrorMsg);
+                        }
+                    },
+                    error: function (data) {
+                        console.log("Unable to save chat text");
+                    }
+                });
+
+
+        });
+        $('#btnDisplayQRCode').click(function (e) {
+            e.preventDefault();
+
+            var d = new Date,
+                dformat = [d.getMonth() + 1,
+                d.getDate(),
+                d.getFullYear()].join('/') + ' ' +
+                    [d.getHours(),
+                    d.getMinutes(),
+                    d.getSeconds()].join(':');
+
+            sendMessageReference = firebase.database().ref('webrtc/students/' + studentKeyGlobal);
+            sendMessageReference.update({ 'displayqrcodeproctorinitiated': dformat });
+            swal("QR Code", "Displayed QR Code to player.", "success");
+        });
+
+        document.getElementById('ChatForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent default form submission
+            //$("#btnSend").trigger("click");
+        });
+
+        // Add event listener to the textarea to handle Enter key
+        document.getElementById('inputTextarea').addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault(); // Prevent adding a newline
+                document.getElementById('btnSend').click(); // Trigger the Send button
+            }
+        });
+    </script>
+    <style>
+        /* Notification container positioning (top-right corner) */
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 9999;
+            /* Ensure it stays on top */
+        }
+
+        /* Individual notification styling */
+        .chat-notification {
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease;
+        }
+
+        .chat-notification:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Optional: Animated entry */
+        .slide-in {
+            animation: slideIn 0.4s forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+
+
+        /* ----- Dark Theme Overrides ----- */
+        .chat-notification {
+            /* Dark background & light text */
+            background-color: #2c2c2c !important;
+            color: #f5f5f5 !important;
+
+            /* Dark border & subtle shadow */
+            border: 1px solid #444 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+
+            /* Keep this so the pseudo-element 'close' can be placed */
+            position: relative;
+        }
+
+        /* Hover state - slightly lighter background */
+        .chat-notification:hover {
+            background-color: #3c3c3c !important;
+        }
+
+        /* ----- 'Close' Button (pseudo-element) ----- */
+        .chat-notification::after {
+            content: '×';
+            /* The 'close' symbol */
+            position: absolute;
+            /* Position it in the top-right corner */
+            top: 8px;
+            right: 10px;
+            font-size: 16px;
+            color: #aaa;
+
+            /* Let clicks go through to the parent (so your JS click still fires) */
+            pointer-events: none;
+        }
+
+        /* Make close symbol brighter on hover */
+        .chat-notification:hover::after {
+            color: #fff;
+        }
+
+        /* ----- Older Notification Style ----- */
+        .old-notification {
+            /* Slightly reduced opacity or any style you prefer for older msgs */
+            opacity: 0.7;
+            /* Example: add a dashed border to emphasize it's older */
+            border-style: dashed !important;
+        }
+
+        .chat-notification {
+            max-height: 82px !important;
+            /* We use 'auto' so JS can manipulate scrollTop, but we hide the scrollbar visually */
+            overflow-y: auto !important;
+
+            /* Hide scrollbar in most modern browsers */
+            scrollbar-width: none;
+            /* Firefox-specific property */
+        }
+
+        .chat-notification::-webkit-scrollbar {
+            width: 0px;
+            display: none;
+            /* Chrome/Safari */
+        }
+    </style>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+
+
+    <!-- Demo Buttons to Add Notifications -->
+    <!-- <button onclick="demoAddNotification('user-123', 'Hello from user-123')">
+        Add Notification from user-123
+    </button>
+    <button onclick="demoAddNotification('user-456', 'New message from user-456')">
+        Add Notification from user-456
+    </button> -->
+
+    <script>
+        /**
+         * User-defined function that you will implement.
+         * In a real scenario, you'll replace the console.log
+         * with your own logic (e.g., open chat window).
+         */
+        function openChatWindow(uuid, name) {
+            closeForm();
+            console.log("openChatWindow called with UUID:", uuid);
+            // Replace with your actual chat window logic
+            databaseIdGlobal = uuid.split('|')[0];
+            studentKeyGlobal = uuid.split('|')[1];
+            openForm(studentKeyGlobal);
+
+            var playerName = name;
+            var playerNameNoSpace = playerName.trim().replace('\\n', '');
+            var playerNameArray = playerNameNoSpace.split('|');
+            var FinalPlayerName = '';
+            if (playerNameArray.length > 1) {
+                FinalPlayerName = playerNameArray[0];
+            }
+            else {
+                FinalPlayerName = playerNameNoSpace;
+            }
+            $('#chatPLayerName').text('Chatting with: ' + FinalPlayerName);
+        }
+
+        /**
+         * Function to create and show a new chat notification.
+         * @param {string} uuid - unique identifier of the sender.
+         * @param {string} message - the message text or summary to display.
+         */
+        function addNotification(uuid, message, name) {
+            // Find the container or create it if needed
+            const $container = $("#notification-container");
+
+            // Create the notification element
+            const $notification = $("<div>")
+                .attr("id", uuid.split('|')[1])
+                .addClass("chat-notification slide-in")
+                .html(message)
+                // Store uuid in a data attribute
+                .data("uuid", uuid)
+                .data("name", name)
+                // On click, call openChatWindow with the stored uuid
+                .on("click", function () {
+                    const senderUuid = $(this).data("uuid");
+                    const senderName = $(this).data("name");
+                    // Call user-defined function
+                    openChatWindow(senderUuid, senderName);
+
+                    // Optional: remove notification after click
+                    $(this).fadeOut(300, function () {
+                        $(this).remove();
+                    });
+                });
+
+            //Check if an notification from that user already exists. If it does, remove it:
+            if ($("#notification-container > #" + uuid.split('|')[1] + '.chat-notification').length > 0) {
+                $("#notification-container > #" + uuid.split('|')[1] + '.chat-notification').remove();
+                console.log('Removed existing chat for #' + uuid.split('|')[1]);
+            }
+
+            // Append to the container
+            $container.append($notification);
+
+            // **Auto-scroll to bottom** of the new notification
+            $notification[0].scrollTop = $notification[0].scrollHeight;
+        }
+
+        // DEMO: Add notifications to show how it works
+        function demoAddNotification(uuid, message) {
+            addNotification(uuid, message);
+        }
+    </script>
+</body>
+
+</html>

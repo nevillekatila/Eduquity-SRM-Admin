@@ -1,0 +1,11 @@
+{
+    "destination": "PROD",
+    "GetAllExamKeys" : "https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/GetAllExamKeys-Web.ashx",
+    "UniversityExamRecordingsDataSuperProctor":"https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/GetUniversityExamRecordingsData-SuperProctor.ashx",
+    "AdminGetStudentWebCamImages":"https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/GetStudentWebCamImages.ashx",
+    "AdminGetStudentDesktopVideos":"https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/GetStudentDesktopVideos.ashx",
+    "AdminGetStudentWebcamVideos":"https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/GetStudentWebcamVideos.ashx",
+    "AdminExamRecordingsDataSuperProctor": "https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/AdminExamRecordingsDataSuperProctor.ashx",
+    "AdminExamRecordingsDataProctor": "https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/AdminExamRecordingsDataProctor.ashx",
+    "GetVoiceMessagesFromSuperProctors": "https://eduquity.azurewebsites.net/API/Eduquity/AdminProctoring/Admin/GetVoiceMessagesFromSuperProctors.ashx"
+}
